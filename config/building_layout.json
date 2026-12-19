@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "name": "SafePath / DFER Demo Building",
+    "version": "1.0.0",
+    "description": "Single-floor demo building shared by the Python engine (python_sim/) and the static web simulator (web/).",
+    "units": "canvas units; 1 unit = meters_per_unit metres",
+    "meters_per_unit": 0.1,
+    "canvas": { "width": 1000, "height": 600 },
+    "hazard_cell_units": 10,
+    "spawn_node": "START",
+    "walking_speed_mps": 1.2
+  },
+  "nodes": [
+    { "id": "START",  "x": 60,  "y": 300, "type": "room",     "floor": 1, "label": "Start Hall" },
+    { "id": "J1",     "x": 200, "y": 300, "type": "junction", "floor": 1, "label": "J1" },
+    { "id": "J2",     "x": 340, "y": 170, "type": "junction", "floor": 1, "label": "J2" },
+    { "id": "J3",     "x": 340, "y": 430, "type": "junction", "floor": 1, "label": "J3" },
+    { "id": "J4",     "x": 500, "y": 300, "type": "junction", "floor": 1, "label": "J4" },
+    { "id": "J5",     "x": 640, "y": 170, "type": "junction", "floor": 1, "label": "J5" },
+    { "id": "J6",     "x": 640, "y": 430, "type": "junction", "floor": 1, "label": "J6" },
+    { "id": "J7",     "x": 800, "y": 300, "type": "junction", "floor": 1, "label": "J7" },
+    { "id": "J8",     "x": 500, "y": 500, "type": "junction", "floor": 1, "label": "J8" },
+    { "id": "STAIR_1","x": 800, "y": 170, "type": "stair",    "floor": 1, "label": "Stairwell 1" },
+    { "id": "EXIT_A", "x": 940, "y": 170, "type": "exit",     "floor": 1, "label": "EXIT A" },
+    { "id": "EXIT_B", "x": 940, "y": 300, "type": "exit",     "floor": 1, "label": "EXIT B" },
+    { "id": "EXIT_C", "x": 800, "y": 480, "type": "exit",     "floor": 1, "label": "EXIT C" }
+  ],
+  "edges": [
+    { "id": "E1",  "source": "START",   "target": "J1",     "length": 14.0, "max_capacity": 30, "outflow_capacity": 1.5, "is_accessible": true },
+    { "id": "E2",  "source": "J1",      "target": "J2",     "length": 19.1, "max_capacity": 25, "outflow_capacity": 1.2, "is_accessible": true },
+    { "id": "E3",  "source": "J1",      "target": "J3",     "length": 19.1, "max_capacity": 25, "outflow_capacity": 1.2, "is_accessible": true },
+    { "id": "E4",  "source": "J2",      "target": "J4",     "length": 20.6, "max_capacity": 25, "outflow_capacity": 1.2, "is_accessible": true },
+    { "id": "E5",  "source": "J3",      "target": "J4",     "length": 20.6, "max_capacity": 25, "outflow_capacity": 1.2, "is_accessible": true },
+    { "id": "E6",  "source": "J3",      "target": "J8",     "length": 17.5, "max_capacity": 20, "outflow_capacity": 1.0, "is_accessible": true },
+    { "id": "E7",  "source": "J8",      "target": "J6",     "length": 15.7, "max_capacity": 20, "outflow_capacity": 1.0, "is_accessible": true },
+    { "id": "E8",  "source": "J4",      "target": "J5",     "length": 19.1, "max_capacity": 25, "outflow_capacity": 1.2, "is_accessible": true },
+    { "id": "E9",  "source": "J4",      "target": "J6",     "length": 19.1, "max_capacity": 25, "outflow_capacity": 1.2, "is_accessible": true },
+    { "id": "E10", "source": "J5",      "target": "J7",     "length": 20.6, "max_capacity": 25, "outflow_capacity": 1.2, "is_accessible": true },
+    { "id": "E11", "source": "J6",      "target": "J7",     "length": 20.6, "max_capacity": 25, "outflow_capacity": 1.2, "is_accessible": true },
+    { "id": "E12", "source": "J5",      "target": "STAIR_1","length": 16.0, "max_capacity": 15, "outflow_capacity": 0.8, "is_accessible": true },
+    { "id": "E13", "source": "STAIR_1", "target": "EXIT_A", "length": 14.0, "max_capacity": 15, "outflow_capacity": 0.8, "is_accessible": false },
+    { "id": "E14", "source": "J7",      "target": "EXIT_B", "length": 14.0, "max_capacity": 30, "outflow_capacity": 1.5, "is_accessible": true },
+    { "id": "E15", "source": "J6",      "target": "EXIT_C", "length": 16.8, "max_capacity": 25, "outflow_capacity": 1.5, "is_accessible": true },
+    { "id": "E16", "source": "J7",      "target": "EXIT_A", "length": 19.1, "max_capacity": 20, "outflow_capacity": 1.0, "is_accessible": true },
+    { "id": "E17", "source": "J2",      "target": "J5",     "length": 30.0, "max_capacity": 20, "outflow_capacity": 1.0, "is_accessible": true }
+  ]
+}

@@ -1,0 +1,9 @@
+# SafePath / DFER - free & open-source Python dependencies
+# One-shot install: pip install -r python_sim/requirements.txt
+networkx>=3.2
+numpy>=1.26
+pygame>=2.5
+streamlit>=1.30
+pandas>=2.1
+matplotlib>=3.8
+pyttsx3>=2.90
